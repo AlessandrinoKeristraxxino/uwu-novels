@@ -1,3 +1,23 @@
+# UwU Novels
+
+Vite + React site with a visual novel flow editor.
+
+## Story editor
+
+- Open `/editor` to create a project.
+- Each scene is a React Flow node with narration or dialogue lines and choices.
+- Save writes one `Scene` row per node. The node payload lives in `Scene.blocks`.
+- Export downloads schema version 1 JSON documented in [`docs/story-schema.md`](docs/story-schema.md).
+
+Run the API and the site together:
+
+```bash
+npm --prefix backend run dev
+npm run dev
+```
+
+If `DATABASE_URL` is set and PostgreSQL is reachable, projects are stored with Prisma. Otherwise the backend writes `backend/data/projects.json`. Login is still a stub, so the editor does not require an account.
+
 # React + TypeScript + Vite
 
 This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.

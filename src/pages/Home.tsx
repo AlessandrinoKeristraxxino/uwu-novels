@@ -24,6 +24,9 @@ export default function Home() {
             <button onClick={() => navigate('/auth')} className="register-btn">
               You don't have an account? Create one 
             </button>
+            <button onClick={() => navigate('/editor')} className="editor-btn">
+              Open editor
+            </button>
           </div>
         </div>
       </div>

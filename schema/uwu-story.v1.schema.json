@@ -1,0 +1,124 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://uwu-novels.local/schema/uwu-story.v1.schema.json",
+  "title": "UwU Novels story document",
+  "description": "Canonical JSON export of a visual novel graph. Keys are camelCase. Optional values are present as null. A Rust reader can deserialize this with serde-json and #[serde(rename_all = \"camelCase\")].",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "projectId",
+    "title",
+    "description",
+    "startNodeId",
+    "nodes"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "type": "integer",
+      "const": 1
+    },
+    "projectId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "title": {
+      "type": "string"
+    },
+    "description": {
+      "type": ["string", "null"]
+    },
+    "startNodeId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "nodes": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/node"
+      }
+    }
+  },
+  "$defs": {
+    "point": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["x", "y"],
+      "properties": {
+        "x": { "type": "number" },
+        "y": { "type": "number" }
+      }
+    },
+    "narrationBlock": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "type", "text"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "type": { "const": "narration" },
+        "text": { "type": "string" }
+      }
+    },
+    "dialogueBlock": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "type", "speaker", "text"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "type": { "const": "dialogue" },
+        "speaker": { "type": "string" },
+        "text": { "type": "string" }
+      }
+    },
+    "choice": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "text", "targetNodeId"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "text": { "type": "string" },
+        "targetNodeId": {
+          "type": ["string", "null"],
+          "description": "Id of the destination node, or null if the choice is not connected yet."
+        }
+      }
+    },
+    "node": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "title",
+        "order",
+        "position",
+        "blocks",
+        "choices",
+        "nextNodeId"
+      ],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "title": { "type": "string" },
+        "order": { "type": "integer" },
+        "position": { "$ref": "#/$defs/point" },
+        "blocks": {
+          "type": "array",
+          "items": {
+            "oneOf": [
+              { "$ref": "#/$defs/narrationBlock" },
+              { "$ref": "#/$defs/dialogueBlock" }
+            ]
+          }
+        },
+        "choices": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/choice" }
+        },
+        "nextNodeId": {
+          "type": ["string", "null"],
+          "description": "Linear continuation used when choices is empty. Null ends the story unless a later runtime defines another rule."
+        }
+      }
+    }
+  }
+}
