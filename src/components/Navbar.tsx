@@ -14,6 +14,7 @@ const navItems: NavItem[] = [
   { label: "Contacts", path: "/contact" },
   { label: "About", path: "/about" },
   { label: "Services", path: "/services" },
+  { label: "Editor", path: "/editor" },
 ];
 
 export default function Navbar() {

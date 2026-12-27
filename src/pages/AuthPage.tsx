@@ -1,6 +1,7 @@
 // AuthPage.tsx
 
 import { useState, type FC, type FormEvent, type InputHTMLAttributes } from "react";
+import { Link } from "react-router-dom";
 import { useAuth } from "../hooks/useAuth";
 
 interface InputProps extends InputHTMLAttributes<HTMLInputElement> {
@@ -55,6 +56,9 @@ export default function AuthPage() {
         <div className="auth-box auth-success">
           <h1>Accesso effettuato</h1>
           <p>Benvenuto su UwU Novels.</p>
+          <p>
+            <Link to="/editor">Open the story editor</Link>
+          </p>
           <button type="button" className="auth-submit" onClick={logout}>
             Esci
           </button>
