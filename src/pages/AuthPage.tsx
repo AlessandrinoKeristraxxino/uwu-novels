@@ -65,14 +65,20 @@ export default function AuthPage() {
             <button
               type="button"
               className={isLoginFormSelected ? "active" : ""}
-              onClick={() => setIsLoginFormSelected(true)}
+              onClick={() => {
+                setIsLoginFormSelected(true);
+                setError("");
+              }}
             >
               Accedi
             </button>
             <button
               type="button"
               className={!isLoginFormSelected ? "active" : ""}
-              onClick={() => setIsLoginFormSelected(false)}
+              onClick={() => {
+                setIsLoginFormSelected(false);
+                setError("");
+              }}
             >
               Registrati
             </button>
@@ -105,6 +111,7 @@ export default function AuthPage() {
               type="password"
               autoComplete={isLoginFormSelected ? "current-password" : "new-password"}
               required
+              onChange={() => setError("")}
             />
             {error && <p className="auth-error" role="alert">{error}</p>}
             <button type="submit" className="auth-submit">

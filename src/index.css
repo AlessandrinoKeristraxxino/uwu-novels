@@ -17,6 +17,7 @@ html {
 
 .hero-content {
   padding: 75px 100px;
+  max-width: 100%;
 }
 
 .hero .title {
@@ -32,6 +33,7 @@ html {
   padding-top: 50px;
   display: flex;
   justify-content: center;
+  flex-wrap: wrap;
   gap: 30px;
 }
 
@@ -193,6 +195,10 @@ html {
   color: #5f6368;
 }
 
+.page {
+  padding: 32px 24px;
+}
+
 .navbar {
   background-color: #ffe6ee;
   height: 70px;
@@ -213,6 +219,7 @@ html {
   width: 100%;
   max-width: 1200px;
   padding: 0 24px;
+  gap: 16px;
 }
 
 .navbar-logo {
@@ -255,6 +262,30 @@ html {
 }
 
 @media screen and (max-width: 768px) {
+  .hero-content {
+    padding: 40px 24px;
+  }
+
+  .hero .title {
+    font-size: 48px;
+  }
+
+  .hero h2 {
+    font-size: 28px;
+  }
+
+  .hero .buttons {
+    padding-top: 32px;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .hero .buttons button {
+    width: 100%;
+    font-size: 18px;
+    padding: 16px 20px;
+  }
+
   .mobile-menu-icon {
     display: block;
   }
