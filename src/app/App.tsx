@@ -18,9 +18,10 @@ function App() {
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/about" element={<About />} />
-            <Route path="/services" element={<h1>Services Page</h1>} />
-            <Route path="/contact" element={<h1>Contact Page</h1>} />
+            <Route path="/services" element={<h1 className="page">Services Page</h1>} />
+            <Route path="/contact" element={<h1 className="page">Contact Page</h1>} />
             <Route path="/auth" element={<AuthPage />} />
+            <Route path="*" element={<h1 className="page">Page not found</h1>} />
           </Routes>
         </main>
       </BrowserRouter>

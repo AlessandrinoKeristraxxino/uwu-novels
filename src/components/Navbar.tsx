@@ -29,31 +29,32 @@ export default function Navbar() {
           <Link to="/" className="navbar-logo" onClick={closeMenu}>
             UwU Novels
           </Link>
+
+          <button
+            className="mobile-menu-icon"
+            onClick={toggleMenu}
+            aria-label="Toggle navigation"
+            aria-expanded={isMobileMenuOpen}
+          >
+            {isMobileMenuOpen ? '✕' : '☰'}
+          </button>
+
+          <ul className={`nav-menu ${isMobileMenuOpen ? 'active': ''}`}>
+            {navItems.map(item => (
+              <li key={item.path} className="nav-item">
+                <NavLink
+                  to={item.path}
+                  className={({ isActive }) =>
+                    isActive ? 'nav-link active-link' : 'nav-link'
+                  }
+                  onClick={closeMenu}
+                >
+                  {item.label}
+                </NavLink>
+              </li>
+            ))}
+          </ul>
         </div>
-
-        <button
-          className="mobile-menu-icon"
-          onClick={toggleMenu}
-          aria-label="Toggle navigation"
-          aria-expanded={isMobileMenuOpen}
-        >
-          {isMobileMenuOpen ? '✕' : '☰'}
-        </button>
-
-        <ul className={`nav-menu ${isMobileMenuOpen ? 'active': ''}`}>
-          {navItems.map(item => (
-            <NavLink
-              key={item.path}
-              to={item.path}
-              className={({ isActive }) => 
-                isActive ? 'nav-link active-link' : 'nav-link'
-              }
-              onClick={closeMenu}
-            >
-              {item.label}
-            </NavLink>
-          ))}
-        </ul>
       </nav>
     </>
   )
