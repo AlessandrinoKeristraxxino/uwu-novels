@@ -20,7 +20,7 @@ export function createDialogueBlock(speaker = "", text = ""): DialogueBlock {
   return { id: newId(), type: "dialogue", speaker, text };
 }
 
-export function createChoice(text = "New choice"): StoryChoice {
+export function createChoice(text = ""): StoryChoice {
   return { id: newId(), text, targetNodeId: null };
 }
 
