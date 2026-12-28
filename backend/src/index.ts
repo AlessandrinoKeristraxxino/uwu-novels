@@ -32,6 +32,10 @@ app.get("/{*path}", (req: Request, res: Response) => {
     res.sendFile(join(websiteDirectory, "index.html"));
 });
 
-app.listen(port, () => {
+app.listen(port, (error?: Error) => {
+    if (error) {
+        console.error(`Could not listen on port ${port}: ${error.message}`);
+        process.exit(1);
+    }
     console.log(`App listening on port ${port}`);
 });

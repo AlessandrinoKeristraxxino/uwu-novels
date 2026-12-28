@@ -9,12 +9,18 @@ Vite + React site with a visual novel flow editor.
 - Save writes one `Scene` row per node. The node payload lives in `Scene.blocks`.
 - Export downloads schema version 1 JSON documented in [`docs/story-schema.md`](docs/story-schema.md).
 
-Run the API and the site together:
+## Local development
+
+From the repository root:
 
 ```bash
-npm --prefix backend run dev
+npm install
 npm run dev
 ```
+
+`npm install` also installs the backend dependencies in `backend/`. `npm run dev` generates the Prisma client, starts the API on port 3001, and then starts the site at http://localhost:5173/. Open http://localhost:5173/editor to use the editor.
+
+To run one side on its own, use `npm run dev:api` or `npm run dev:web`.
 
 If `DATABASE_URL` is set and PostgreSQL is reachable, projects are stored with Prisma. Otherwise the backend writes `backend/data/projects.json`. Login is still a stub, so the editor does not require an account.
 
